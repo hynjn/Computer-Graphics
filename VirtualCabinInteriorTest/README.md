@@ -1,7 +1,6 @@
 # Virtual Cabin Review - C++ · Qt6 Widgets · VTK 버전
 
-인체공학 데이터 기반 차량 인테리어 구조 가상 시뮬레이션 검증 프로그램을 수업 실습 환경(`vtk/drive-vehicle`과 같은 C++17 · Qt6 · VTK · CMake 구성)으로 다시 구현한 버전입니다.
-같은 폴더의 기존 WebGL 버전(`Run_VirtualCabinReview.bat`, `app/`)은 그대로 두었습니다.
+인체공학 데이터 기반 차량 인테리어 구조 가상 시뮬레이션 검증 프로그램을 `vtk/drive-vehicle`과 같은 C++17 · Qt6 · VTK · CMake 구성으로 구현한 버전입니다.
 
 ## 1. 빌드 · 실행
 
@@ -33,23 +32,16 @@
 
 ## 3. WebGL(Three.js) 버전과의 대응
 
-| 기능 | Three.js 버전 | 이번 C++ · VTK 버전 |
-|---|---|---|
-| 렌더링 | WebGLRenderer, PBR, PMREM 환경맵, 섀도맵, ACES | vtkRenderer PBR, 이미지 기반 조명(IBL), vtkShadowMapPass, vtkToneMappingPass(ACES) |
+| 기능 | C++ · VTK 관점 설명 |
+|---|---|
+| 렌더링 | vtkRenderer PBR, 이미지 기반 조명(IBL), vtkShadowMapPass, vtkToneMappingPass(ACES) |
 | 계층 변환 | Object3D 부모-자식 | 자체 장면 그래프(SNode) → 액터 UserMatrix |
 | 인체 스키닝 | SkinnedMesh (GPU) | glTF 직접 파싱 + CPU 스키닝 → vtkPolyData 갱신 |
-| 머리 · 무릎 여유 | Raycaster | vtkCellLocator::IntersectWithLine (부품 로컬 좌표로 변환 후 교차) |
-| 도달 범위 구 | ShaderMaterial (프레넬) | vtkShaderProperty 프래그먼트 셰이더 교체 (프레넬) |
-| 루프 컷어웨이 · 단면 | clippingPlanes | vtkPlane + 매퍼 AddClippingPlane |
-| 탑승자 PiP | setViewport / setScissor | 레이어 2 렌더러 + SetViewport |
-| 시야 지도 | CubeCamera + 등장방형 셰이더 | 오프스크린 6방향 렌더 + 등장방형 변환(CPU) |
-| UI | HTML + CSS | Qt Widgets + Qt 스타일시트 |
-| 실행 | Edge 앱 모드 .bat | 네이티브 실행 파일(.exe) + .bat |
+| 머리 · 무릎 여유 | vtkCellLocator::IntersectWithLine (부품 로컬 좌표로 변환 후 교차) |
+| 도달 범위 (구 모양) | vtkShaderProperty 프래그먼트 셰이더 교체 (프레넬) |
+| 루프 컷어웨이 · 단면 | vtkPlane + 매퍼 AddClippingPlane |
+| 탑승자 PiP | 레이어 2 렌더러 + SetViewport |
+| 시야 지도 | 오프스크린 6방향 렌더 + 등장방형 변환(CPU) |
+| UI | Qt Widgets + Qt 스타일시트 |
+| 실행 | 네이티브 실행 파일(.exe) + .bat |
 
-- 같은 조건(AM50, 운전석, 등받이 24°)에서 머리 여유 67 mm, 무릎 여유 227 mm, 관절 5/6, 관절 각도 표가 WebGL 버전과 같게 나옴. 전방 시야 확보율은 86.0 % → 86.1 % (큐브맵 렌더 방식 차이로 0.1 %p 내외)
-
-## 4. 기존 버전과 다른 점
-
-- VR 품평: WebXR 대신 VTK OpenXR 모듈이 필요. 일반 VTK 빌드에는 포함되지 않아 버튼은 비활성 상태로 표시
-- 시트 원단 범프맵(퀼팅 패턴)은 생략
-- 반구광(HemisphereLight)은 위 · 아래 방향광 2개로 근사, 발광 재질(LED · 디스플레이 · 앰비언트 라이트)은 조명 영향 없는 단색으로 표현
