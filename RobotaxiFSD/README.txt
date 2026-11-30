@@ -1,7 +1,7 @@
 Robotaxi FSD (Supervised) v15.0.1 내비게이션 데모
 
-[실행]  Run_FSD_Demo.bat                 : 경로 1  잠실역 → 봉은사역
-        Run_FSD_Route2_OlympicPark.bat   : 경로 2  잠실역 → 송파나루역(픽업) → 한성백제역(하차) → 올림픽공원역(하차)
+[실행]  테스트용_일반주행_Run_FSD_Demo.bat                 : 경로 1  잠실역 → 봉은사역
+        제출용_로보택시 주행_Run_FSD_Route2_OlympicPark.bat   : 경로 2  잠실역 → 송파나루역(픽업) → 한성백제역(하차) → 올림픽공원역(하차)
         종료 Alt+F4 / 전체화면 F11
 
 [API]   경로 OSRM Directions(경유지 포함) · 지도 OpenStreetMap API(실패 시 Overpass → 캐시 → 절차 생성)
