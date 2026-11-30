@@ -1,7 +1,0 @@
-<RCC>
-  <qresource prefix="/res">
-    <file alias="man.glb">man.glb</file>
-    <file alias="woman.glb">woman.glb</file>
-    <file alias="style.qss">style.qss</file>
-  </qresource>
-</RCC>
