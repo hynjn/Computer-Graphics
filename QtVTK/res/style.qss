@@ -1,0 +1,54 @@
+/* 원본(Three.js 버전) CSS 색상 체계를 Qt 스타일시트로 옮김 */
+QWidget { color: #e6e9ee; }
+QMainWindow, #central { background: #0f1216; }
+#top { background: #161a20; border-bottom: 1px solid #2a313b; }
+#title { font-size: 16px; }
+QFrame#seg { background: #0f1216; border: 1px solid #2a313b; border-radius: 8px; }
+QFrame#seg QPushButton { border: 1px solid transparent; background: transparent; padding: 5px 11px; border-radius: 6px; color: #8b949e; }
+QFrame#seg QPushButton:checked { background: #1d222a; color: #e6e9ee; border: 1px solid #2a313b; }
+QPushButton[cls="tg"] { border: 1px solid #2a313b; background: #0f1216; border-radius: 8px; padding: 6px 11px; color: #8b949e; }
+QPushButton[cls="tg"]:checked { color: #e6e9ee; border-color: #2dd4bf; }
+#vr { background: #2dd4bf; color: #04201c; border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 700; }
+#vr:disabled { background: #2a313b; color: #8b949e; }
+#side { background: #161a20; border-left: 1px solid #2a313b; }
+#sum { border-bottom: 1px solid #2a313b; }
+QFrame[cls="kpi"] { background: #0f1216; border: 1px solid #2a313b; border-radius: 8px; }
+QLabel[cls="kpis"] { color: #8b949e; font-size: 11.5px; }
+QLabel[cls="kpib"] { font-size: 17px; font-weight: 700; }
+#tabs { border-bottom: 1px solid #2a313b; }
+#tabs QPushButton { border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 10px 0; color: #8b949e; font-weight: 600; }
+#tabs QPushButton:checked { color: #e6e9ee; border-bottom: 2px solid #2dd4bf; }
+QScrollArea, QScrollArea > QWidget > QWidget { background: #161a20; }
+QLabel[cls="h3"] { font-size: 13px; color: #8b949e; font-weight: 700; margin-top: 6px; margin-bottom: 4px; }
+QLabel[cls="rowlab"] { color: #8b949e; font-size: 13px; }
+QLabel[cls="out"] { font-size: 13px; }
+QLabel[cls="note"] { color: #8b949e; font-size: 12px; margin: 6px 0; }
+QLabel[cls="td"] { font-size: 12.5px; padding: 5px 3px; border-bottom: 1px solid #20262e; }
+QComboBox { background: #0f1216; border: 1px solid #2a313b; border-radius: 6px; padding: 4px 8px; }
+QComboBox QAbstractItemView { background: #161a20; border: 1px solid #2a313b; selection-background-color: #1d222a; }
+QSlider::groove:horizontal { height: 4px; background: #2a313b; border-radius: 2px; }
+QSlider::sub-page:horizontal { background: #2dd4bf; border-radius: 2px; }
+QSlider::handle:horizontal { background: #2dd4bf; width: 14px; height: 14px; margin: -5px 0; border-radius: 7px; }
+QTableWidget { background: transparent; border: 0; font-size: 12.5px; }
+QTableWidget::item { border-bottom: 1px solid #20262e; padding: 0 3px; }
+QHeaderView::section { background: transparent; color: #8b949e; font-weight: 600; border: 0; border-bottom: 1px solid #2a313b; padding: 4px 3px; font-size: 12.5px; }
+QLabel[cls="cell"] { font-size: 12.5px; padding-left: 3px; }
+QPushButton[cls="btn"] { background: #1d222a; border: 1px solid #2a313b; border-radius: 8px; padding: 9px; font-weight: 600; margin: 2px 0; }
+QPushButton[cls="btn"]:hover { border-color: #2dd4bf; }
+QPushButton[cls="sw"] { border: 1px solid #2a313b; background: #0f1216; border-radius: 8px; text-align: left; }
+QPushButton[cls="sw"]:checked { border-color: #2dd4bf; }
+QLabel[cls="swl"] { font-size: 12px; background: transparent; }
+QFrame[cls="partrow"] { border-bottom: 1px solid #20262e; }
+#vmap { background: #000; border-radius: 6px; }
+#hint { font-size: 12px; color: #8b949e; background: rgba(10,12,16,180); padding: 4px 9px; border-radius: 6px; }
+#pipL { font-size: 12px; font-weight: 700; background: rgba(10,12,16,190); padding: 3px 8px; border-radius: 5px; }
+#dim { background: rgba(10,12,16,216); border: 1px solid #2a313b; border-radius: 6px; padding: 2px 7px; font-size: 12px; font-weight: 700; }
+#toast { background: #1d222a; border: 1px solid #2a313b; border-left: 4px solid #2dd4bf; border-radius: 8px; padding: 9px 14px; }
+#loading { background: rgba(15,18,22,216); }
+QLabel#muted { color: #8b949e; }
+QScrollBar:vertical { background: transparent; width: 8px; }
+QScrollBar::handle:vertical { background: #2a313b; border-radius: 4px; min-height: 30px; }
+QScrollBar::add-line, QScrollBar::sub-line { height: 0; }
+QHeaderView { background: transparent; }
+QTableCornerButton::section { background: transparent; border: 0; }
+QTableWidget QWidget { background: transparent; }
